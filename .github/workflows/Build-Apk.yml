@@ -27,13 +27,21 @@ jobs:
         with:
           cache-encryption-key: ${{ secrets.GRADLE_CACHE_ENCRYPTION_KEY }}
 
-      - name: write gkd secrets info
+      - name: generate signing keystore
         run: |
-          echo ${{ secrets.GKD_STORE_FILE_BASE64 }} | base64 --decode > ${{ github.workspace }}/gkd.jks
+          keytool -genkeypair -v \
+            -keystore ${{ github.workspace }}/gkd.jks \
+            -storepass gkd123456 \
+            -alias gkd \
+            -keypass gkd123456 \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 36500 \
+            -dname "CN=gkd, OU=gkd, O=gkd, L=CN, ST=CN, C=CN"
           echo GKD_STORE_FILE='${{ github.workspace }}/gkd.jks' >> gradle.properties
-          echo GKD_STORE_PASSWORD='${{ secrets.GKD_STORE_PASSWORD }}' >> gradle.properties
-          echo GKD_KEY_ALIAS='${{ secrets.GKD_KEY_ALIAS }}' >> gradle.properties
-          echo GKD_KEY_PASSWORD='${{ secrets.GKD_KEY_PASSWORD }}' >> gradle.properties
+          echo GKD_STORE_PASSWORD='gkd123456' >> gradle.properties
+          echo GKD_KEY_ALIAS='gkd' >> gradle.properties
+          echo GKD_KEY_PASSWORD='gkd123456' >> gradle.properties
 
       - run: echo GKD_RENAME_APK_FLAG=1 >> gradle.properties
 
