@@ -16,6 +16,7 @@ remap = "0.1.4"
 shizuku = "13.1.5"
 priv-kit = "0.3.4"
 loc = "0.7.1"
+dhizuku = "2.6.0"
 
 [libraries]
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
@@ -77,6 +78,7 @@ toaster = "com.github.getActivity:Toaster:15.0"
 permissions = "com.github.getActivity:XXPermissions:28.3"
 device = "com.github.getActivity:DeviceCompat:2.6"
 json5 = "li.songe:json5:0.5.0"
+dhizuku-api = { module = "io.github.iamr0s:Dhizuku-API", version.ref = "dhizuku" }
 activityResultLauncher = "com.github.DylanCaiCoding:ActivityResultLauncher:1.1.2"
 kevinnzouWebview = "io.github.kevinnzou:compose-webview:0.33.6"
 

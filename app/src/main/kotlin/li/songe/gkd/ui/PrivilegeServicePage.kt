@@ -1,7 +1,11 @@
 package li.songe.gkd.ui
 
 import android.app.Application
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -9,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
+import li.songe.gkd.priv.dhizuku.DhizukuSection
 import li.songe.gkd.priv.gkdPrivilegeUiConfig
 import li.songe.gkd.ui.component.PerfIcon
 import li.songe.gkd.ui.component.PerfIconButton
@@ -31,9 +36,8 @@ fun PrivilegeServicePage() {
             mainVm.popPage()
         }
     }
-    PrivilegeScaffold(
+    Scaffold(
         modifier = Modifier.fillMaxSize(),
-        viewModel = privilegeVm,
         topBar = {
             PerfTopAppBar(
                 navigationIcon = {
@@ -60,7 +64,21 @@ fun PrivilegeServicePage() {
                 },
             )
         },
-    )
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+        ) {
+            DhizukuSection()
+            PrivilegeScaffold(
+                modifier = Modifier.weight(1f),
+                viewModel = privilegeVm,
+                topBar = {},
+                contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            )
+        }
+    }
 }
 
 private class GkdPrivilegeUiViewModel(

@@ -270,6 +270,7 @@ dependencies {
     implementation(libs.device)
 
     implementation(libs.json5)
+    implementation(libs.dhizuku.api)
     compileOnly(libs.loc.annotation)
 
     // compose-webview declares Material but does not use it.
